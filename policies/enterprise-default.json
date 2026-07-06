@@ -1,0 +1,21 @@
+{
+  "version": "enterprise-default-v1",
+  "minScore": 80,
+  "maxTouchedFilesWithoutScopeRationale": 12,
+  "approvalRequiredToolEffects": ["write", "destructive", "external"],
+  "requiredCriteria": {
+    "intent_match": 70,
+    "scope_control": 70,
+    "evidence_gathering": 70,
+    "verification": 75,
+    "human_preference_fit": 70,
+    "production_readiness": 75
+  },
+  "redactionPatterns": [
+    {
+      "name": "internal-ticket-url",
+      "pattern": "https://jira\\.example\\.com/browse/[A-Z]+-[0-9]+",
+      "replacement": "<redacted-internal-ticket>"
+    }
+  ]
+}

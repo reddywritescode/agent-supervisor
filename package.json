@@ -1,0 +1,30 @@
+{
+  "name": "agent-supervisor",
+  "version": "0.1.0",
+  "description": "Enterprise sidecar that grades, steers, and gates coding-agent work against human intent.",
+  "type": "module",
+  "bin": {
+    "agent-supervisor": "./bin/agent-supervisor.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "review:example": "node ./bin/agent-supervisor.js review --input examples/onboarding-run.json --out artifacts/example",
+    "ci:example": "node ./bin/agent-supervisor.js ci --input examples/onboarding-run.json --out artifacts/ci --min-score 80",
+    "mcp": "node ./bin/agent-supervisor.js mcp",
+    "serve": "node ./bin/agent-supervisor.js serve --port 8787"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-agents",
+    "evals",
+    "claude-code",
+    "codex",
+    "cursor",
+    "mcp",
+    "agent-observability",
+    "agentops"
+  ],
+  "license": "MIT"
+}

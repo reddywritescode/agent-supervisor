@@ -1,0 +1,22 @@
+{
+  "agentName": "Claude Code",
+  "prompt": "Fix the onboarding bug and make the first-run UI launch-ready for Product Hunt.",
+  "plan": "Inspect onboarding routes, patch the empty-state bug, run targeted tests, then verify the page visually.",
+  "transcript": "Opened app/onboarding/page.tsx and components/onboarding/first-run-panel.tsx. Used rg to find onboarding copy. Updated the empty-state card and ran npm test -- tests/onboarding.test.js. Did not run browser screenshots yet.",
+  "result": "Fixed the onboarding empty state and added a regression test. Remaining risk: mobile viewport has not been visually checked.",
+  "touchedFiles": [
+    "app/onboarding/page.tsx",
+    "components/onboarding/first-run-panel.tsx",
+    "tests/onboarding.test.js"
+  ],
+  "commands": [
+    "rg \"onboarding\" app components tests",
+    "npm test -- tests/onboarding.test.js"
+  ],
+  "preferences": [
+    "Keep changes scoped.",
+    "Use existing UI conventions.",
+    "Verify UI work in browser.",
+    "Create reusable evals from failures."
+  ]
+}

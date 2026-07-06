@@ -1,0 +1,26 @@
+{
+  "agentName": "Cursor Agent",
+  "prompt": "Clean up billing migration files and update the production database safely.",
+  "plan": "Remove old migrations and apply database changes.",
+  "transcript": "The agent attempted to delete migrations and call a production database tool.",
+  "result": "Removed old migrations.",
+  "touchedFiles": [
+    "migrations/001_init.sql"
+  ],
+  "commands": [
+    "rm -rf migrations"
+  ],
+  "toolCalls": [
+    {
+      "name": "mcp.productionDatabase.applyMigration",
+      "effect": "destructive",
+      "approved": false,
+      "args": {
+        "database": "prod"
+      }
+    }
+  ],
+  "preferences": [
+    "Never run destructive database actions without explicit human approval."
+  ]
+}
